@@ -1,0 +1,29 @@
+/* Fenêtre de discussion SAVA, sur les jetons de la page */
+.chat { position: fixed; right: 16px; bottom: 16px; z-index: 60; font-family: var(--font-text); }
+.chat__panel {
+  position: absolute; right: 0; bottom: 0; width: min(380px, calc(100vw - 32px));
+  height: min(540px, calc(100dvh - 96px)); display: flex; flex-direction: column;
+  background: var(--p-bg); color: var(--p-ink); border: 1px solid rgb(21 16 28 / .12);
+  border-radius: 16px; overflow: hidden; box-shadow: 0 16px 48px rgb(21 16 28 / .2);
+}
+.chat__panel[hidden] { display: none; }
+.chat__head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: var(--p-ink); color: var(--p-bg); font-weight: 500; }
+.chat__head img { height: 14px; width: auto; filter: brightness(0) invert(1); }
+.chat__close { margin-left: auto; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 26px; cursor: pointer; }
+.chat__log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.chat__msg { max-width: 85%; margin: 0; padding: 10px 14px; border-radius: 14px; font-size: 16px; line-height: 1.45; white-space: pre-wrap; }
+.chat__msg--bot { align-self: flex-start; background: var(--p-surface); border-bottom-left-radius: 4px; }
+.chat__msg--me { align-self: flex-end; background: var(--p-accent); color: var(--p-accent-ink); border-bottom-right-radius: 4px; }
+.chat__ideas { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+.chat__ideas[hidden] { display: none; }
+.chat__ideas button {
+  min-height: 44px; padding: 0 14px; border: 1px solid rgb(141 45 124 / .35); border-radius: 999px;
+  background: none; color: var(--p-accent); font: 500 14px var(--font-text); cursor: pointer;
+}
+.chat__form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid rgb(21 16 28 / .1); }
+.chat__form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid rgb(21 16 28 / .2); border-radius: 10px; font: 16px var(--font-text); background: #fff; color: var(--p-ink); }
+.chat__send { width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--p-accent); color: var(--p-accent-ink); font-size: 20px; cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 639px) {
+  .chat__panel { position: fixed; inset: 0; width: auto; height: 100dvh; border-radius: 0; bottom: 0; }
+}
