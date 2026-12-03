@@ -68,13 +68,12 @@ function paintHeroParallax(y) {
 
 }
 
-// Hero film: autoplay, muted, looped, only while on screen. Poster stays for reduced motion, Save-Data and slow links.
+// Hero film: autoplay, muted, looped, only while on screen. Poster stays for reduced motion.
+// No Save-Data / effectiveType gate: Android Chrome reports both on ordinary 4G and the mobile film is only ~450 KB.
 const smallScreen = matchMedia('(max-width: 640px)');
 let heroInView = true;
 function heroFilmAllowed() {
-  const link = navigator.connection;
-  return !reducedMotion.matches && !motionPaused && !document.hidden && heroInView
-    && !link?.saveData && !/(^|-)2g$/.test(link?.effectiveType || '');
+  return !reducedMotion.matches && !motionPaused && !document.hidden && heroInView;
 }
 function updateHeroFilm() {
   if (!heroFilmAllowed()) {
