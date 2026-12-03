@@ -84,10 +84,17 @@ function updateHeroFilm() {
   }
   const source = smallScreen.matches ? heroVideo.dataset.srcMobile : heroVideo.dataset.src;
   if (heroVideo.getAttribute('src') !== source) {
+    // iOS Safari ignores the muted attribute on a source set from script and then refuses autoplay.
+    heroVideo.muted = true;
+    heroVideo.playsInline = true;
     heroVideo.preload = 'auto';
     heroVideo.src = source;
   }
-  heroVideo.play().catch(() => heroVideo.classList.remove('is-ready'));
+  heroVideo.play().catch(() => {
+    heroVideo.classList.remove('is-ready');
+    // Low Power Mode blocks autoplay until the first touch: retry then.
+    addEventListener('touchstart', () => { if (heroFilmAllowed()) heroVideo.play().catch(() => {}); }, { once: true, passive: true });
+  });
 }
 heroVideo.addEventListener('playing', () => heroVideo.classList.add('is-ready'));
 // The poster is the film's first frame: fade out before the loop point, fade back in once it restarts.
